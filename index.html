@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saiyan Food — Fast food qui libère ta puissance</title>
+<meta name="description" content="Saiyan Food : burgers, tacos, wraps et frites maison. Commande en click & collect.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0b14; --bg2:#17131f; --card:#1f1a2b; --line:#2e2740;
+    --orange:#ff7a00; --yellow:#ffd21f; --blue:#2f7bff; --text:#f5f1ff; --muted:#a79fbf;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .wrap{width:min(1150px,92%);margin-inline:auto}
+  h1,h2,h3,.brand{font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-weight:400}
+  h2{font-size:clamp(2.4rem,6vw,3.6rem);line-height:1;margin-bottom:.4rem}
+  h2 span{color:var(--orange)}
+  .sub{color:var(--muted);margin-bottom:2rem}
+  section{padding:80px 0}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.5rem;border-radius:999px;font-weight:800;border:0;cursor:pointer;font-size:1rem;transition:transform .15s, box-shadow .2s}
+  .btn:active{transform:scale(.96)}
+  .btn-main{background:linear-gradient(135deg,var(--yellow),var(--orange));color:#1a0f00;box-shadow:0 0 0 rgba(255,122,0,0)}
+  .btn-main:hover{box-shadow:0 0 28px rgba(255,160,0,.6)}
+  .btn-ghost{background:transparent;color:var(--text);border:2px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--orange)}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:50;background:rgba(13,11,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-size:2rem;color:var(--yellow);text-shadow:0 0 14px rgba(255,160,0,.7)}
+  .brand b{color:var(--orange);font-weight:400}
+  .links{display:flex;gap:1.6rem;font-weight:600}
+  .links a{color:var(--muted)} .links a:hover{color:var(--text)}
+  .cart-btn{position:relative;background:var(--card);border:1px solid var(--line);color:var(--text);padding:.55rem 1rem;border-radius:999px;font-weight:800;cursor:pointer}
+  .cart-count{position:absolute;top:-6px;right:-6px;background:var(--orange);color:#000;font-size:.75rem;min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center}
+  .cart-count.bump{animation:bump .35s}
+  @keyframes bump{50%{transform:scale(1.4)}}
+
+  /* HERO */
+  .hero{position:relative;padding:90px 0 110px;overflow:hidden}
+  .aura{position:absolute;inset:-20%;background:
+      radial-gradient(circle at 70% 45%, rgba(255,210,31,.35), transparent 30%),
+      radial-gradient(circle at 70% 45%, rgba(255,122,0,.35), transparent 45%),
+      radial-gradient(circle at 15% 80%, rgba(47,123,255,.22), transparent 40%);
+    animation:pulse 3.5s ease-in-out infinite;pointer-events:none}
+  @keyframes pulse{50%{transform:scale(1.06);opacity:.8}}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+  .tag{display:inline-block;background:rgba(255,122,0,.15);color:var(--orange);border:1px solid rgba(255,122,0,.4);padding:.35rem .9rem;border-radius:999px;font-weight:700;font-size:.85rem;margin-bottom:1.2rem}
+  .hero h1{font-size:clamp(3.4rem,9vw,6.4rem);line-height:.92;margin-bottom:1.2rem}
+  .hero h1 .power{background:linear-gradient(180deg,var(--yellow),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,140,0,.55))}
+  .hero p{color:var(--muted);font-size:1.15rem;max-width:520px;margin-bottom:2rem}
+  .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+  .hero-visual{position:relative;display:grid;place-items:center;font-size:min(42vw,300px);filter:drop-shadow(0 0 40px rgba(255,150,0,.6));animation:float 4s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-14px) rotate(-3deg)}}
+  .stats{display:flex;gap:2rem;margin-top:2.4rem;flex-wrap:wrap}
+  .stats div{font-weight:800;font-size:1.5rem} .stats small{display:block;color:var(--muted);font-weight:400;font-size:.85rem}
+
+  /* MENU */
+  #menu{background:var(--bg2)}
+  .tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+  .tab{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:.6rem 1.1rem;border-radius:999px;font-weight:700;cursor:pointer;font-size:.95rem}
+  .tab.active{background:var(--orange);border-color:var(--orange);color:#160b00}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+  .item:hover{transform:translateY(-4px);border-color:rgba(255,122,0,.6)}
+  .item .emoji{font-size:3.6rem;height:110px;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,170,0,.18),transparent 70%);border-radius:14px;margin-bottom:.8rem}
+  .item h3{font-size:1.6rem;line-height:1}
+  .item p{color:var(--muted);font-size:.9rem;flex:1;margin:.4rem 0 1rem}
+  .item .row{display:flex;justify-content:space-between;align-items:center}
+  .price{font-weight:800;font-size:1.25rem;color:var(--yellow)}
+  .add{background:var(--orange);color:#160b00;border:0;width:42px;height:42px;border-radius:12px;font-size:1.5rem;font-weight:800;cursor:pointer}
+  .add:hover{background:var(--yellow)}
+  .badge{display:inline-block;font-size:.7rem;font-weight:800;padding:.15rem .5rem;border-radius:6px;margin-bottom:.4rem;background:rgba(47,123,255,.2);color:#8db5ff;align-self:flex-start}
+  .badge.hot{background:rgba(255,60,60,.2);color:#ff8a8a}
+  .badge.veg{background:rgba(60,200,100,.2);color:#7ee3a1}
+
+  /* FORMULES */
+  .combos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .combo{position:relative;background:linear-gradient(160deg,var(--card),#241b12);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;overflow:hidden}
+  .combo.best{border-color:var(--orange);box-shadow:0 0 30px rgba(255,122,0,.25)}
+  .combo .lvl{font-family:Bangers;font-size:1rem;color:var(--orange);letter-spacing:2px}
+  .combo h3{font-size:2.2rem;margin:.2rem 0 .6rem}
+  .combo ul{list-style:none;color:var(--muted);margin-bottom:1.4rem}
+  .combo li::before{content:"⚡ "}
+  .combo .price{font-size:2rem;display:block;margin-bottom:1rem}
+
+  /* AVIS */
+  #avis{background:var(--bg2)}
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .review{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+  .stars{color:var(--yellow);margin-bottom:.6rem;letter-spacing:2px}
+  .review p{margin-bottom:.8rem}
+  .review small{color:var(--muted)}
+
+  /* INFOS */
+  .infos{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem}
+  .box h3{font-size:1.8rem;margin-bottom:1rem;color:var(--yellow)}
+  .hours{width:100%;border-collapse:collapse}
+  .hours td{padding:.45rem 0;border-bottom:1px dashed var(--line)}
+  .hours td:last-child{text-align:right;font-weight:700}
+  .hours tr.today td{color:var(--orange)}
+  .open-state{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;margin-bottom:1rem}
+  .dot{width:10px;height:10px;border-radius:50%;background:#3ad16b;box-shadow:0 0 10px #3ad16b}
+  .dot.closed{background:#ff4d4d;box-shadow:0 0 10px #ff4d4d}
+  .map{margin-top:1rem;border-radius:14px;overflow:hidden;border:1px solid var(--line);height:220px}
+  .map iframe{width:100%;height:100%;border:0;filter:invert(.9) hue-rotate(180deg)}
+  .contact-line{display:flex;gap:.7rem;margin-bottom:.8rem;color:var(--muted)}
+  .contact-line strong{color:var(--text)}
+  .socials{display:flex;gap:.7rem;margin-top:1.2rem;flex-wrap:wrap}
+  .socials a{background:var(--bg2);border:1px solid var(--line);padding:.5rem 1rem;border-radius:999px;font-weight:700;font-size:.9rem}
+  .socials a:hover{border-color:var(--orange)}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.9rem;text-align:center}
+
+  /* CART DRAWER */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s;z-index:90}
+  .overlay.show{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg2);border-left:1px solid var(--line);z-index:100;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.4rem;border-bottom:1px solid var(--line)}
+  .drawer-head h3{font-size:2rem}
+  .close{background:none;border:0;color:var(--text);font-size:1.8rem;cursor:pointer}
+  .lines{flex:1;overflow:auto;padding:1rem 1.4rem}
+  .line{display:flex;align-items:center;gap:.8rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+  .line .e{font-size:2rem}
+  .line .n{flex:1;font-weight:700} .line .n small{display:block;color:var(--muted);font-weight:400}
+  .qty{display:flex;align-items:center;gap:.5rem}
+  .qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-weight:800}
+  .empty{color:var(--muted);text-align:center;margin-top:3rem}
+  .checkout{padding:1.2rem 1.4rem;border-top:1px solid var(--line);display:grid;gap:.7rem}
+  .checkout input,.checkout select,.checkout textarea{width:100%;padding:.75rem .9rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+  .checkout .two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+  .total{display:flex;justify-content:space-between;font-weight:800;font-size:1.2rem}
+  .total span:last-child{color:var(--yellow)}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--orange);color:#160b00;padding:.8rem 1.4rem;border-radius:999px;font-weight:800;z-index:200;transition:transform .3s,opacity .3s;opacity:0;white-space:nowrap;pointer-events:none}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  .mobile-cart{display:none}
+
+  @media (max-width:860px){
+    .links{display:none}
+    .hero-grid{grid-template-columns:1fr;text-align:center}
+    .hero p{margin-inline:auto}
+    .hero-cta,.stats{justify-content:center}
+    .hero-visual{order:-1;font-size:150px}
+    .combos,.reviews,.infos{grid-template-columns:1fr}
+    section{padding:60px 0}
+    .mobile-cart{display:flex;position:fixed;bottom:16px;left:4%;right:4%;z-index:80;justify-content:center}
+    .mobile-cart .btn{width:100%;justify-content:center}
+    footer{padding-bottom:90px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="brand">SAIYAN <b>FOOD</b></a>
+    <div class="links">
+      <a href="#menu">Menu</a>
+      <a href="#formules">Formules</a>
+      <a href="#avis">Avis</a>
+      <a href="#infos">Infos</a>
+    </div>
+    <button class="cart-btn" onclick="openCart()" aria-label="Ouvrir le panier">🛒 Panier <span class="cart-count" id="count">0</span></button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="aura"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">⚡ Click &amp; collect : prêt en 15 min</span>
+      <h1>Libère ta <span class="power">puissance</span><br>à chaque bouchée</h1>
+      <p>Burgers XXL, tacos généreux, frites maison et sauces signature. Le fast food des guerriers affamés.</p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn-main">Commander maintenant 🔥</a>
+        <a href="#infos" class="btn btn-ghost">Nous trouver</a>
+      </div>
+      <div class="stats">
+        <div>15 min<small>Temps de préparation</small></div>
+        <div>100%<small>Frais &amp; fait minute</small></div>
+        <div>4,8 ★<small>Note des clients</small></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">🍔</div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="wrap">
+    <h2>Le <span>Menu</span></h2>
+    <p class="sub">Choisis ton arme. Ajoute-la au panier, on s'occupe du reste.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- FORMULES -->
+<section id="formules">
+  <div class="wrap">
+    <h2>Les <span>Formules</span></h2>
+    <p class="sub">Plat + accompagnement + boisson. Plus tu montes en niveau, plus tu manges.</p>
+    <div class="combos" id="combos"></div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section id="avis">
+  <div class="wrap">
+    <h2>Ils ont <span>rechargé</span> leurs batteries</h2>
+    <p class="sub">Ce que disent nos clients.</p>
+    <div class="reviews">
+      <div class="review"><div class="stars">★★★★★</div><p>« Le meilleur tacos du quartier, la sauce maison est une dinguerie. »</p><small>Yanis · Google</small></div>
+      <div class="review"><div class="stars">★★★★★</div><p>« Commandé en ligne, récupéré 15 min après, encore brûlant. Parfait. »</p><small>Sarah · Google</small></div>
+      <div class="review"><div class="stars">★★★★☆</div><p>« Le Double Aura est énorme. Prévoir une sieste après 😅 »</p><small>Mehdi · Google</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- INFOS -->
+<section id="infos">
+  <div class="wrap">
+    <h2>Infos <span>pratiques</span></h2>
+    <p class="sub">Viens nous voir ou commande en ligne et récupère sur place.</p>
+    <div class="infos">
+      <div class="box">
+        <h3>Horaires</h3>
+        <div class="open-state"><span class="dot" id="dot"></span><span id="openTxt">…</span></div>
+        <table class="hours" id="hours"></table>
+      </div>
+      <div class="box">
+        <h3>Contact</h3>
+        <div class="contact-line">📍 <span><strong>12 rue de l'Exemple</strong><br>75000 Paris</span></div>
+        <div class="contact-line">📞 <strong>01 23 45 67 89</strong></div>
+        <div class="contact-line">✉️ <strong>contact@saiyanfood.fr</strong></div>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">📸 Instagram</a>
+          <a href="#" aria-label="TikTok">🎵 TikTok</a>
+          <a href="#" aria-label="Snapchat">👻 Snapchat</a>
+        </div>
+        <div class="map">
+          <iframe title="Carte Saiyan Food" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=2.33%2C48.85%2C2.36%2C48.87&amp;layer=mapnik"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Saiyan Food · Fait avec ⚡ et beaucoup de sauce</div>
+</footer>
+
+<div class="mobile-cart"><button class="btn btn-main" onclick="openCart()">🛒 Voir le panier · <span id="mTotal">0,00 €</span></button></div>
+
+<!-- CART -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Panier">
+  <div class="drawer-head"><h3>Ton panier</h3><button class="close" onclick="closeCart()" aria-label="Fermer">×</button></div>
+  <div class="lines" id="lines"></div>
+  <form class="checkout" id="checkout">
+    <div class="total"><span>Total</span><span id="total">0,00 €</span></div>
+    <input name="name" placeholder="Ton prénom" required>
+    <input name="phone" type="tel" placeholder="Ton téléphone" required>
+    <div class="two">
+      <select name="mode"><option>À emporter</option><option>Sur place</option></select>
+      <input name="time" type="time" required>
+    </div>
+    <textarea name="note" rows="2" placeholder="Remarque (sans oignon, sauce à part…)"></textarea>
+    <button class="btn btn-main" type="submit" style="justify-content:center">Envoyer ma commande ⚡</button>
+  </form>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ====== À PERSONNALISER ====== */
+const WHATSAPP = "33600000000"; // numéro qui reçoit les commandes (format international, sans +)
+
+const HOURS = [ // 0 = dimanche
+  {d:"Lundi",    o:"11:30", c:"23:00"},
+  {d:"Mardi",    o:"11:30", c:"23:00"},
+  {d:"Mercredi", o:"11:30", c:"23:00"},
+  {d:"Jeudi",    o:"11:30", c:"23:00"},
+  {d:"Vendredi", o:"11:30", c:"00:30"},
+  {d:"Samedi",   o:"11:30", c:"00:30"},
+  {d:"Dimanche", o:"18:00", c:"23:00"},
+];
+
+const MENU = {
+  "Burgers": [
+    {id:"b1", e:"🍔", n:"Le Guerrier", d:"Steak 150g, cheddar, oignons caramélisés, sauce Saiyan.", p:8.90, b:"Best-seller", t:"hot"},
+    {id:"b2", e:"🍔", n:"Double Aura", d:"Double steak, double cheddar, bacon de bœuf, sauce barbecue.", p:11.50, b:"XXL"},
+    {id:"b3", e:"🍗", n:"Le Crispy", d:"Poulet pané croustillant, salade, tomate, mayo épicée.", p:8.50},
+    {id:"b4", e:"🌱", n:"Le Zen", d:"Galette végétale, avocat, roquette, sauce yaourt-herbes.", p:8.90, b:"Végé", t:"veg"},
+  ],
+  "Tacos": [
+    {id:"t1", e:"🌯", n:"Tacos Niveau 1", d:"1 viande au choix, frites, sauce fromagère.", p:7.50},
+    {id:"t2", e:"🌯", n:"Tacos Niveau 2", d:"2 viandes au choix, frites, sauce fromagère.", p:9.50, b:"Populaire"},
+    {id:"t3", e:"🌯", n:"Tacos Niveau 3", d:"3 viandes, frites, sauce fromagère gratinée.", p:11.90, b:"Pour les vrais", t:"hot"},
+  ],
+  "Wraps & Box": [
+    {id:"w1", e:"🥙", n:"Wrap Éclair", d:"Tenders, cheddar, salade, sauce algérienne.", p:7.90},
+    {id:"w2", e:"🥡", n:"Box Tenders x6", d:"6 tenders croustillants + 1 sauce au choix.", p:7.50},
+    {id:"w3", e:"🍗", n:"Box Wings x8", d:"8 wings marinées, sauce piquante.", p:8.50, b:"Épicé", t:"hot"},
+  ],
+  "Accompagnements": [
+    {id:"a1", e:"🍟", n:"Frites maison", d:"Coupées sur place, double cuisson.", p:3.00},
+    {id:"a2", e:"🧀", n:"Frites cheddar", d:"Frites maison nappées de cheddar fondu.", p:4.50},
+    {id:"a3", e:"🧅", n:"Onion rings x6", d:"Rondelles d'oignon panées.", p:3.90},
+  ],
+  "Boissons": [
+    {id:"d1", e:"🥤", n:"Soda 33cl", d:"Au choix selon disponibilité.", p:2.00},
+    {id:"d2", e:"🧃", n:"Jus de fruits", d:"Orange, pomme ou tropical.", p:2.50},
+    {id:"d3", e:"💧", n:"Eau 50cl", d:"Plate ou gazeuse.", p:1.50},
+  ],
+  "Desserts": [
+    {id:"s1", e:"🍩", n:"Donut", d:"Chocolat ou fraise.", p:2.50},
+    {id:"s2", e:"🍨", n:"Milkshake", d:"Vanille, chocolat ou Oreo.", p:4.50, b:"Nouveau"},
+    {id:"s3", e:"🍪", n:"Cookie géant", d:"Pépites de chocolat, cœur fondant.", p:2.90},
+  ],
+};
+
+const COMBOS = [
+  {id:"c1", lvl:"NIVEAU 1", n:"Menu Recrue", items:["1 burger ou tacos niveau 1","Frites maison","Boisson 33cl"], p:10.90},
+  {id:"c2", lvl:"NIVEAU 2", n:"Menu Guerrier", items:["1 burger ou tacos au choix","Frites cheddar","Boisson 33cl","Dessert au choix"], p:14.90, best:true},
+  {id:"c3", lvl:"NIVEAU MAX", n:"Menu Légende", items:["Double Aura ou Tacos Niveau 3","Frites cheddar + onion rings","Milkshake"], p:18.90},
+];
+/* ============================= */
+
+const fmt = n => n.toFixed(2).replace(".", ",") + " €";
+const ALL = {};
+Object.values(MENU).flat().forEach(i => ALL[i.id] = i);
+COMBOS.forEach(c => ALL[c.id] = {id:c.id, e:"⚡", n:c.n, p:c.p});
+
+let cart = JSON.parse(localStorage.getItem("saiyan-cart") || "{}");
+Object.keys(cart).forEach(k => { if (!ALL[k]) delete cart[k]; });
+
+// Menu tabs
+const cats = Object.keys(MENU);
+let current = cats[0];
+function renderTabs(){
+  document.getElementById("tabs").innerHTML = cats.map(c =>
+    `<button class="tab ${c===current?"active":""}" onclick="current='${c}';renderTabs();renderGrid()">${c}</button>`).join("");
+}
+function renderGrid(){
+  document.getElementById("grid").innerHTML = MENU[current].map(i => `
+    <article class="item">
+      <div class="emoji">${i.e}</div>
+      ${i.b ? `<span class="badge ${i.t||""}">${i.b}</span>` : ""}
+      <h3>${i.n}</h3>
+      <p>${i.d}</p>
+      <div class="row"><span class="price">${fmt(i.p)}</span><button class="add" onclick="add('${i.id}')" aria-label="Ajouter ${i.n}">+</button></div>
+    </article>`).join("");
+}
+function renderCombos(){
+  document.getElementById("combos").innerHTML = COMBOS.map(c => `
+    <div class="combo ${c.best?"best":""}">
+      <div class="lvl">${c.lvl}${c.best?" · ⭐ LE + CHOISI":""}</div>
+      <h3>${c.n}</h3>
+      <ul>${c.items.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <span class="price">${fmt(c.p)}</span>
+      <button class="btn btn-main" onclick="add('${c.id}')">Ajouter au panier</button>
+    </div>`).join("");
+}
+
+// Cart
+function save(){ localStorage.setItem("saiyan-cart", JSON.stringify(cart)); renderCart(); }
+function add(id){
+  cart[id] = (cart[id]||0) + 1; save();
+  toast(`${ALL[id].n} ajouté ✔`);
+  const c = document.getElementById("count"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
+}
+function change(id, d){ cart[id] += d; if (cart[id] <= 0) delete cart[id]; save(); }
+function totals(){
+  let n = 0, t = 0;
+  for (const [id,q] of Object.entries(cart)) { n += q; t += ALL[id].p * q; }
+  return {n, t};
+}
+function renderCart(){
+  const {n, t} = totals();
+  document.getElementById("count").textContent = n;
+  document.getElementById("total").textContent = fmt(t);
+  document.getElementById("mTotal").textContent = fmt(t);
+  const lines = Object.entries(cart);
+  document.getElementById("lines").innerHTML = lines.length ? lines.map(([id,q]) => {
+    const i = ALL[id];
+    return `<div class="line"><span class="e">${i.e}</span><span class="n">${i.n}<small>${fmt(i.p)}</small></span>
+      <span class="qty"><button onclick="change('${id}',-1)">−</button>${q}<button onclick="change('${id}',1)">+</button></span></div>`;
+  }).join("") : `<p class="empty">Ton panier est vide.<br>Va recharger ton énergie dans le menu 🍔</p>`;
+}
+function openCart(){ document.getElementById("drawer").classList.add("open"); document.getElementById("overlay").classList.add("show"); }
+function closeCart(){ document.getElementById("drawer").classList.remove("open"); document.getElementById("overlay").classList.remove("show"); }
+
+document.getElementById("checkout").addEventListener("submit", e => {
+  e.preventDefault();
+  const {t} = totals();
+  if (!t) { toast("Ajoute d'abord quelque chose 😉"); return; }
+  const f = new FormData(e.target);
+  const items = Object.entries(cart).map(([id,q]) => `• ${q} x ${ALL[id].n} (${fmt(ALL[id].p*q)})`).join("\n");
+  const msg = `🍔 NOUVELLE COMMANDE SAIYAN FOOD\n\n${items}\n\nTotal : ${fmt(t)}\n\nNom : ${f.get("name")}\nTél : ${f.get("phone")}\nMode : ${f.get("mode")}\nHeure : ${f.get("time")}` + (f.get("note") ? `\nRemarque : ${f.get("note")}` : "");
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+  cart = {}; save(); closeCart(); e.target.reset();
+  toast("Commande envoyée ! 🔥");
+});
+
+let tt;
+function toast(m){ const el = document.getElementById("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(()=>el.classList.remove("show"), 1800); }
+
+// Hours
+function renderHours(){
+  const now = new Date();
+  const idx = (now.getDay() + 6) % 7; // lundi = 0
+  document.getElementById("hours").innerHTML = HOURS.map((h,i) =>
+    `<tr class="${i===idx?"today":""}"><td>${h.d}</td><td>${h.o} – ${h.c}</td></tr>`).join("");
+  const mins = s => { const [a,b] = s.split(":").map(Number); return a*60+b; };
+  const cur = now.getHours()*60 + now.getMinutes();
+  const isOpen = (h, t) => { const o = mins(h.o), c = mins(h.c); return c > o ? (t >= o && t < c) : (t >= o); };
+  const prev = HOURS[(idx+6)%7];
+  const afterMidnight = mins(prev.c) < mins(prev.o) && cur < mins(prev.c);
+  const open = isOpen(HOURS[idx], cur) || afterMidnight;
+  document.getElementById("dot").classList.toggle("closed", !open);
+  document.getElementById("openTxt").textContent = open ? "Ouvert maintenant" : "Fermé pour le moment";
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+renderTabs(); renderGrid(); renderCombos(); renderCart(); renderHours();
+</script>
+</body>
+</html>
