@@ -3,70 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saiyan Food — Burgers, tacos &amp; frites maison</title>
-<meta name="description" content="Saiyan Food : burgers, tacos, wraps et frites maison. Commande en click & collect.">
+<title>Saiyan Food — Burgers &amp; Sushi à Argenteuil</title>
+<meta name="description" content="Saiyan Food Argenteuil : burgers, sushi crunchy rolls et bowls. Ouvert tous les soirs jusqu'à 4h. À emporter ou en livraison.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0d0b14; --bg2:#17131f; --card:#1f1a2b; --line:#2e2740;
-    --orange:#ff7a00; --yellow:#ffd21f; --blue:#2f7bff; --text:#f5f1ff; --muted:#a79fbf;
+    --bg:#0b0a12; --bg2:#14121e; --card:#1c1929; --line:#2c2740;
+    --orange:#ff7a00; --yellow:#ffd21f; --blue:#2f8bff; --text:#f5f1ff; --muted:#a59ebd;
     --radius:18px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
-  img{max-width:100%}
   .wrap{width:min(1150px,92%);margin-inline:auto}
-  h1,h2,h3,.brand{font-family:Anton,Impact,sans-serif;letter-spacing:.5px;font-weight:400;text-transform:uppercase}
+  h1,h2,h3,.brand,.lvl{font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-weight:400}
   h2{font-size:clamp(2.4rem,6vw,3.6rem);line-height:1;margin-bottom:.4rem}
   h2 span{color:var(--orange)}
   .sub{color:var(--muted);margin-bottom:2rem}
-  section{padding:80px 0}
-  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.5rem;border-radius:999px;font-weight:800;border:0;cursor:pointer;font-size:1rem;transition:transform .15s, box-shadow .2s}
+  section{padding:80px 0;scroll-margin-top:70px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.5rem;border-radius:999px;font-weight:800;border:0;cursor:pointer;font-size:1rem;font-family:inherit;transition:transform .15s, box-shadow .2s}
   .btn:active{transform:scale(.96)}
-  .btn-main{background:linear-gradient(135deg,var(--yellow),var(--orange));color:#1a0f00;box-shadow:0 0 0 rgba(255,122,0,0)}
+  .btn-main{background:linear-gradient(135deg,var(--yellow),var(--orange));color:#1a0f00}
   .btn-main:hover{box-shadow:0 0 28px rgba(255,160,0,.6)}
   .btn-ghost{background:transparent;color:var(--text);border:2px solid var(--line)}
-  .btn-ghost:hover{border-color:var(--orange)}
+  .btn-ghost:hover{border-color:var(--blue)}
 
-  /* NAV */
-  header{position:sticky;top:0;z-index:50;background:rgba(13,11,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .demo-bar{background:repeating-linear-gradient(45deg,#2f8bff22 0 12px,transparent 12px 24px),#101a33;color:#cfe0ff;text-align:center;font-size:.85rem;padding:.5rem 1rem;border-bottom:1px solid #2f8bff55}
+  .demo-bar b{color:#fff}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(11,10,18,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   nav{display:flex;align-items:center;justify-content:space-between;height:68px}
   .brand{font-size:2rem;color:var(--yellow);text-shadow:0 0 14px rgba(255,160,0,.7)}
   .brand b{color:var(--orange);font-weight:400}
-  .links{display:flex;gap:1.6rem;font-weight:600}
+  .links{display:flex;gap:1.5rem;font-weight:600}
   .links a{color:var(--muted)} .links a:hover{color:var(--text)}
-  .cart-btn{position:relative;background:var(--card);border:1px solid var(--line);color:var(--text);padding:.55rem 1rem;border-radius:999px;font-weight:800;cursor:pointer}
+  .cart-btn{position:relative;background:var(--card);border:1px solid var(--line);color:var(--text);padding:.55rem 1rem;border-radius:999px;font-weight:800;cursor:pointer;font-family:inherit}
   .cart-count{position:absolute;top:-6px;right:-6px;background:var(--orange);color:#000;font-size:.75rem;min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center}
   .cart-count.bump{animation:bump .35s}
   @keyframes bump{50%{transform:scale(1.4)}}
 
   /* HERO */
   .hero{position:relative;padding:90px 0 110px;overflow:hidden}
-  .aura{position:absolute;inset:-20%;background:
-      radial-gradient(circle at 70% 45%, rgba(255,210,31,.35), transparent 30%),
-      radial-gradient(circle at 70% 45%, rgba(255,122,0,.35), transparent 45%),
-      radial-gradient(circle at 15% 80%, rgba(47,123,255,.22), transparent 40%);
-    animation:pulse 3.5s ease-in-out infinite;pointer-events:none}
+  .aura{position:absolute;inset:-20%;pointer-events:none;background:
+      radial-gradient(circle at 72% 45%, rgba(255,210,31,.35), transparent 28%),
+      radial-gradient(circle at 72% 45%, rgba(255,122,0,.35), transparent 44%),
+      radial-gradient(circle at 12% 85%, rgba(47,139,255,.28), transparent 40%);
+    animation:pulse 3.5s ease-in-out infinite}
   @keyframes pulse{50%{transform:scale(1.06);opacity:.8}}
   .hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
   .tag{display:inline-block;background:rgba(255,122,0,.15);color:var(--orange);border:1px solid rgba(255,122,0,.4);padding:.35rem .9rem;border-radius:999px;font-weight:700;font-size:.85rem;margin-bottom:1.2rem}
   .hero h1{font-size:clamp(3.4rem,9vw,6.4rem);line-height:.92;margin-bottom:1.2rem}
-  .hero h1 .power{background:linear-gradient(180deg,var(--yellow),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,140,0,.55))}
+  .power{background:linear-gradient(180deg,var(--yellow),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,140,0,.55))}
   .hero p{color:var(--muted);font-size:1.15rem;max-width:520px;margin-bottom:2rem}
   .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
-  .hero-visual{position:relative;display:grid;place-items:center;font-size:min(42vw,300px);filter:drop-shadow(0 0 40px rgba(255,150,0,.6));animation:float 4s ease-in-out infinite}
+  .hero-visual{position:relative;height:320px}
+  .hero-visual span{position:absolute;filter:drop-shadow(0 0 36px rgba(255,150,0,.6));animation:float 4s ease-in-out infinite}
+  .hero-visual .v1{font-size:220px;left:8%;top:0}
+  .hero-visual .v2{font-size:130px;right:4%;bottom:0;animation-delay:-2s;filter:drop-shadow(0 0 36px rgba(47,139,255,.6))}
   @keyframes float{50%{transform:translateY(-14px) rotate(-3deg)}}
   .stats{display:flex;gap:2rem;margin-top:2.4rem;flex-wrap:wrap}
   .stats div{font-weight:800;font-size:1.5rem} .stats small{display:block;color:var(--muted);font-weight:400;font-size:.85rem}
 
   /* MENU */
   #menu{background:var(--bg2)}
-  .tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
-  .tab{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:.6rem 1.1rem;border-radius:999px;font-weight:700;cursor:pointer;font-size:.95rem}
+  .note{display:inline-block;background:#2f8bff1f;border:1px dashed #2f8bff88;color:#cfe0ff;padding:.4rem .8rem;border-radius:10px;font-size:.85rem;margin:-1rem 0 1.5rem}
+  .tabs{display:flex;gap:.6rem;overflow-x:auto;padding-bottom:.4rem;margin-bottom:1.6rem;scrollbar-width:none}
+  .tab{flex:none;background:var(--card);border:1px solid var(--line);color:var(--muted);padding:.6rem 1.1rem;border-radius:999px;font-weight:700;cursor:pointer;font-size:.95rem;font-family:inherit}
   .tab.active{background:var(--orange);border-color:var(--orange);color:#160b00}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem}
   .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
@@ -74,27 +79,38 @@
   .item .emoji{font-size:3.6rem;height:110px;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,170,0,.18),transparent 70%);border-radius:14px;margin-bottom:.8rem}
   .item h3{font-size:1.6rem;line-height:1}
   .item p{color:var(--muted);font-size:.9rem;flex:1;margin:.4rem 0 1rem}
-  .item .row{display:flex;justify-content:space-between;align-items:center}
+  .row{display:flex;justify-content:space-between;align-items:center}
   .price{font-weight:800;font-size:1.25rem;color:var(--yellow)}
-  .add{background:var(--orange);color:#160b00;border:0;width:42px;height:42px;border-radius:12px;font-size:1.5rem;font-weight:800;cursor:pointer}
+  .add{background:var(--orange);color:#160b00;border:0;height:42px;padding:0 .9rem;border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;font-family:inherit}
   .add:hover{background:var(--yellow)}
-  .badge{display:inline-block;font-size:.7rem;font-weight:800;padding:.15rem .5rem;border-radius:6px;margin-bottom:.4rem;background:rgba(47,123,255,.2);color:#8db5ff;align-self:flex-start}
+  .badge{display:inline-block;font-size:.7rem;font-weight:800;padding:.15rem .5rem;border-radius:6px;margin-bottom:.4rem;background:rgba(47,139,255,.2);color:#8db5ff;align-self:flex-start}
   .badge.hot{background:rgba(255,60,60,.2);color:#ff8a8a}
   .badge.veg{background:rgba(60,200,100,.2);color:#7ee3a1}
 
   /* FORMULES */
   .combos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
-  .combo{position:relative;background:linear-gradient(160deg,var(--card),#241b12);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;overflow:hidden}
-  .combo.best{border-color:var(--orange);box-shadow:0 0 30px rgba(255,122,0,.25)}
-  .combo .lvl{font-family:Anton,Impact,sans-serif;font-size:1rem;color:var(--orange);letter-spacing:2px}
+  .combo{background:linear-gradient(160deg,var(--card),#241b12);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem}
+  .combo.top{border-color:var(--orange);box-shadow:0 0 30px rgba(255,122,0,.25)}
+  .lvl{font-size:1rem;color:var(--orange);letter-spacing:2px}
   .combo h3{font-size:2.2rem;margin:.2rem 0 .6rem}
   .combo ul{list-style:none;color:var(--muted);margin-bottom:1.4rem}
-  .combo li::before{content:"✓ "}
+  .combo li::before{content:"⚡ "}
   .combo .price{font-size:2rem;display:block;margin-bottom:1rem}
+
+  /* HISTOIRE */
+  .story{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+  .story p{color:var(--muted);margin-bottom:1rem;font-size:1.05rem}
+  .story p strong{color:var(--text)}
+  .timeline{display:grid;gap:1rem}
+  .step{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;padding:1rem 1.2rem}
+  .step:nth-child(2){border-left-color:var(--blue)}
+  .step:nth-child(3){border-left-color:var(--yellow)}
+  .step b{font-family:Bangers;font-size:1.4rem;letter-spacing:1px;font-weight:400;display:block}
+  .step span{color:var(--muted);font-size:.92rem}
 
   /* AVIS */
   #avis{background:var(--bg2)}
-  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:1.6rem}
   .review{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
   .stars{color:var(--yellow);margin-bottom:.6rem;letter-spacing:2px}
   .review p{margin-bottom:.8rem}
@@ -111,56 +127,89 @@
   .open-state{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;margin-bottom:1rem}
   .dot{width:10px;height:10px;border-radius:50%;background:#3ad16b;box-shadow:0 0 10px #3ad16b}
   .dot.closed{background:#ff4d4d;box-shadow:0 0 10px #ff4d4d}
-  .map{margin-top:1rem;border-radius:14px;overflow:hidden;border:1px solid var(--line);height:220px}
-  .map iframe{width:100%;height:100%;border:0;filter:invert(.9) hue-rotate(180deg)}
+  .map{margin-top:1rem;border-radius:14px;overflow:hidden;border:1px solid var(--line);height:230px;background:var(--bg2)}
+  .map iframe{width:100%;height:100%;border:0}
   .contact-line{display:flex;gap:.7rem;margin-bottom:.8rem;color:var(--muted)}
   .contact-line strong{color:var(--text)}
-  .socials{display:flex;gap:.7rem;margin-top:1.2rem;flex-wrap:wrap}
-  .socials a{background:var(--bg2);border:1px solid var(--line);padding:.5rem 1rem;border-radius:999px;font-weight:700;font-size:.9rem}
-  .socials a:hover{border-color:var(--orange)}
+  .actions{display:flex;gap:.7rem;margin-top:1rem;flex-wrap:wrap}
+  .actions a{background:var(--bg2);border:1px solid var(--line);padding:.55rem 1rem;border-radius:999px;font-weight:700;font-size:.9rem}
+  .actions a:hover{border-color:var(--orange)}
 
   footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.9rem;text-align:center}
 
-  /* CART DRAWER */
+  /* OVERLAYS */
   .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s;z-index:90}
   .overlay.show{opacity:1;pointer-events:auto}
-  .drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg2);border-left:1px solid var(--line);z-index:100;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:var(--bg2);border-left:1px solid var(--line);z-index:100;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
   .drawer.open{transform:none}
-  .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.4rem;border-bottom:1px solid var(--line)}
+  .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.4rem;border-bottom:1px solid var(--line)}
   .drawer-head h3{font-size:2rem}
   .close{background:none;border:0;color:var(--text);font-size:1.8rem;cursor:pointer}
-  .lines{flex:1;overflow:auto;padding:1rem 1.4rem}
+  .drawer-body{flex:1;overflow:auto}
+  .lines{padding:.6rem 1.4rem}
   .line{display:flex;align-items:center;gap:.8rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
   .line .e{font-size:2rem}
-  .line .n{flex:1;font-weight:700} .line .n small{display:block;color:var(--muted);font-weight:400}
+  .line .n{flex:1;font-weight:700} .line .n small{display:block;color:var(--muted);font-weight:400;font-size:.8rem}
   .qty{display:flex;align-items:center;gap:.5rem}
   .qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-weight:800}
-  .empty{color:var(--muted);text-align:center;margin-top:3rem}
+  .empty{color:var(--muted);text-align:center;margin:3rem 0}
   .checkout{padding:1.2rem 1.4rem;border-top:1px solid var(--line);display:grid;gap:.7rem}
   .checkout input,.checkout select,.checkout textarea{width:100%;padding:.75rem .9rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
-  .checkout .two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+  .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+  .seg input{display:none}
+  .seg label{text-align:center;padding:.55rem;border-radius:9px;cursor:pointer;font-weight:700;color:var(--muted)}
+  .seg input:checked + label{background:var(--orange);color:#160b00}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+  .sum{display:grid;gap:.25rem;font-size:.92rem;color:var(--muted)}
+  .sum div{display:flex;justify-content:space-between}
   .total{display:flex;justify-content:space-between;font-weight:800;font-size:1.2rem}
   .total span:last-child{color:var(--yellow)}
-  .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--orange);color:#160b00;padding:.8rem 1.4rem;border-radius:999px;font-weight:800;z-index:200;transition:transform .3s,opacity .3s;opacity:0;white-space:nowrap;pointer-events:none}
+  .hidden{display:none!important}
+
+  .modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;width:min(460px,92%);max-height:88vh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:22px;z-index:110;transition:.2s}
+  .modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+  .modal-head{display:flex;gap:1rem;align-items:center;padding:1.3rem 1.4rem;border-bottom:1px solid var(--line)}
+  .modal-head .e{font-size:3rem}
+  .modal-head h3{font-size:1.9rem;line-height:1}
+  .modal-head small{color:var(--muted)}
+  .opt{padding:1rem 1.4rem;border-bottom:1px solid var(--line)}
+  .opt h4{margin-bottom:.6rem}
+  .opt label{display:flex;align-items:center;gap:.6rem;padding:.4rem 0;cursor:pointer;color:var(--muted)}
+  .opt label .px{margin-left:auto;color:var(--yellow);font-weight:700}
+  .opt input{accent-color:var(--orange);width:18px;height:18px}
+  .modal-foot{padding:1.2rem 1.4rem}
+  .modal-foot .btn{width:100%}
+  .demo-done{padding:2rem 1.6rem;text-align:center}
+  .demo-done .big{font-size:4rem}
+  .demo-done h3{font-size:2.2rem;margin:.4rem 0}
+  .demo-done p{color:var(--muted);margin-bottom:1rem}
+  .demo-done pre{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;font-size:.85rem;white-space:pre-wrap;margin-bottom:1.2rem;color:var(--text)}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);opacity:0;background:var(--orange);color:#160b00;padding:.8rem 1.4rem;border-radius:999px;font-weight:800;z-index:200;transition:transform .3s,opacity .3s;white-space:nowrap;pointer-events:none}
   .toast.show{transform:translate(-50%,0);opacity:1}
 
   .mobile-cart{display:none}
 
   @media (max-width:860px){
     .links{display:none}
+    .hero{padding:50px 0 80px}
     .hero-grid{grid-template-columns:1fr;text-align:center}
     .hero p{margin-inline:auto}
     .hero-cta,.stats{justify-content:center}
-    .hero-visual{order:-1;font-size:150px}
-    .combos,.reviews,.infos{grid-template-columns:1fr}
+    .hero-visual{order:-1;height:190px}
+    .hero-visual .v1{font-size:140px;left:18%}
+    .hero-visual .v2{font-size:85px;right:16%}
+    .combos,.reviews,.infos,.story{grid-template-columns:1fr}
     section{padding:60px 0}
-    .mobile-cart.has-items{display:flex;position:fixed;bottom:16px;left:4%;right:4%;z-index:80;justify-content:center}
-    .mobile-cart .btn{width:100%;justify-content:center}
+    .mobile-cart.has-items{display:flex;position:fixed;bottom:16px;left:4%;right:4%;z-index:80}
+    .mobile-cart .btn{width:100%}
     footer{padding-bottom:90px}
   }
 </style>
 </head>
 <body>
+
+<div class="demo-bar" id="demoBar">🚧 <b>Maquette non officielle</b> : proposition de site pour Saiyan Food. Les commandes ne sont pas réellement envoyées.</div>
 
 <header>
   <nav class="wrap">
@@ -168,6 +217,7 @@
     <div class="links">
       <a href="#menu">Menu</a>
       <a href="#formules">Formules</a>
+      <a href="#histoire">Notre histoire</a>
       <a href="#avis">Avis</a>
       <a href="#infos">Infos</a>
     </div>
@@ -180,28 +230,29 @@
   <div class="aura"></div>
   <div class="wrap hero-grid">
     <div>
-      <span class="tag">🕒 Click &amp; collect : prêt en 15 min</span>
-      <h1>Le goût du <span class="power">fait maison</span><br>en 15 minutes</h1>
-      <p>Burgers XXL, tacos généreux, frites maison et sauces signature. Préparé minute, servi bien chaud.</p>
+      <span class="tag">🌙 Ouvert tous les soirs jusqu'à 4h</span>
+      <h1>Libère ta <span class="power">puissance</span><br>burgers &amp; sushi</h1>
+      <p>Burgers gourmands, crunchy rolls et bowls généreux. Le fast food inspiré de l'univers manga, à Argenteuil. À emporter ou en livraison.</p>
       <div class="hero-cta">
-        <a href="#menu" class="btn btn-main">Commander maintenant 🔥</a>
-        <a href="#infos" class="btn btn-ghost">Nous trouver</a>
+        <a href="#menu" class="btn btn-main">Commander 🔥</a>
+        <a href="#infos" class="btn btn-ghost">📍 Nous trouver</a>
       </div>
       <div class="stats">
-        <div>15 min<small>Temps de préparation</small></div>
-        <div>100%<small>Frais &amp; fait minute</small></div>
-        <div>4,8 ★<small>Note des clients</small></div>
+        <div>2021<small>Depuis juillet</small></div>
+        <div>4h<small>Ouvert jusqu'à</small></div>
+        <div>🍔 + 🍣<small>Burgers &amp; sushi</small></div>
       </div>
     </div>
-    <div class="hero-visual" aria-hidden="true">🍔</div>
+    <div class="hero-visual" aria-hidden="true"><span class="v1">🍔</span><span class="v2">🍣</span></div>
   </div>
 </section>
 
 <!-- MENU -->
 <section id="menu">
   <div class="wrap">
-    <h2>Le <span>Menu</span></h2>
-    <p class="sub">Fais ton choix, ajoute au panier, on s'occupe du reste.</p>
+    <h2>La <span>Carte</span></h2>
+    <p class="sub">Choisis, personnalise, ajoute au panier. On s'occupe du reste.</p>
+    <div class="note" id="menuNote">ℹ️ Plats et prix d'exemple : la vraie carte sera ajoutée plus tard.</div>
     <div class="tabs" id="tabs"></div>
     <div class="grid" id="grid"></div>
   </div>
@@ -211,21 +262,40 @@
 <section id="formules">
   <div class="wrap">
     <h2>Les <span>Formules</span></h2>
-    <p class="sub">Plat + accompagnement + boisson. Le bon plan pour manger complet.</p>
+    <p class="sub">Plus tu montes en niveau, plus tu manges.</p>
     <div class="combos" id="combos"></div>
+  </div>
+</section>
+
+<!-- HISTOIRE -->
+<section id="histoire">
+  <div class="wrap story">
+    <div>
+      <h2>Notre <span>histoire</span></h2>
+      <p class="sub">Un fast food qui a de l'énergie à revendre.</p>
+      <p>Saiyan Food est une enseigne de restauration rapide <strong>inspirée de l'univers manga</strong>, née en <strong>Île-de-France en juillet 2021</strong>.</p>
+      <p>L'idée : réunir ce qu'on aime le plus, <strong>des burgers généreux et des sushis</strong>, dans un lieu qui donne envie de revenir. Le tout préparé minute et servi tard le soir pour les grosses faims de la nuit.</p>
+    </div>
+    <div class="timeline">
+      <div class="step"><b>Juillet 2021</b><span>Ouverture de Saiyan Food en Île-de-France.</span></div>
+      <div class="step"><b>Burgers × Sushi</b><span>Une carte fusion : burgers gourmands, crunchy rolls, bowls.</span></div>
+      <div class="step"><b>Jusqu'à 4h</b><span>Ouvert tous les soirs, sur place, à emporter ou en livraison.</span></div>
+    </div>
   </div>
 </section>
 
 <!-- AVIS -->
 <section id="avis">
   <div class="wrap">
-    <h2>Ce qu'ils en <span>pensent</span></h2>
+    <h2>Ils ont <span>rechargé</span> leurs batteries</h2>
     <p class="sub">Les avis de nos clients.</p>
+    <div class="note">ℹ️ Avis d'exemple : à remplacer par de vrais avis Google.</div>
     <div class="reviews">
-      <div class="review"><div class="stars">★★★★★</div><p>« Le meilleur tacos du quartier, la sauce maison est une dinguerie. »</p><small>Yanis · Google</small></div>
-      <div class="review"><div class="stars">★★★★★</div><p>« Commandé en ligne, récupéré 15 min après, encore brûlant. Parfait. »</p><small>Sarah · Google</small></div>
-      <div class="review"><div class="stars">★★★★☆</div><p>« Le Double Cheese est énorme. Prévoir une sieste après 😅 »</p><small>Mehdi · Google</small></div>
+      <div class="review"><div class="stars">★★★★★</div><p>« Les crunchy rolls sont incroyables, et le burger signature est énorme. »</p><small>Client · exemple</small></div>
+      <div class="review"><div class="stars">★★★★★</div><p>« Parfait pour manger tard, commande prête en 15 minutes. »</p><small>Client · exemple</small></div>
+      <div class="review"><div class="stars">★★★★☆</div><p>« Le combo burger + sushi, fallait y penser. Je reviens. »</p><small>Client · exemple</small></div>
     </div>
+    <a class="btn btn-ghost" id="googleReviews" target="_blank" rel="noopener">⭐ Voir tous les avis Google</a>
   </div>
 </section>
 
@@ -233,7 +303,7 @@
 <section id="infos">
   <div class="wrap">
     <h2>Infos <span>pratiques</span></h2>
-    <p class="sub">Viens nous voir ou commande en ligne et récupère sur place.</p>
+    <p class="sub">Viens nous voir, commande à emporter ou fais-toi livrer.</p>
     <div class="infos">
       <div class="box">
         <h3>Horaires</h3>
@@ -241,202 +311,264 @@
         <table class="hours" id="hours"></table>
       </div>
       <div class="box">
-        <h3>Contact</h3>
-        <div class="contact-line">📍 <span><strong>12 rue de l'Exemple</strong><br>75000 Paris</span></div>
-        <div class="contact-line">📞 <strong>01 23 45 67 89</strong></div>
-        <div class="contact-line">✉️ <strong>contact@saiyanfood.fr</strong></div>
-        <div class="socials">
-          <a href="#" aria-label="Instagram">📸 Instagram</a>
-          <a href="#" aria-label="TikTok">🎵 TikTok</a>
-          <a href="#" aria-label="Snapchat">👻 Snapchat</a>
+        <h3>Adresse</h3>
+        <div class="contact-line">📍 <span><strong id="addr1"></strong><br><span id="addr2"></span></span></div>
+        <div class="contact-line hidden" id="phoneLine">📞 <a id="phone"></a></div>
+        <div class="actions">
+          <a id="directions" target="_blank" rel="noopener">🧭 Itinéraire</a>
+          <a id="insta" target="_blank" rel="noopener">📸 Instagram</a>
         </div>
-        <div class="map">
-          <iframe title="Carte Saiyan Food" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=2.33%2C48.85%2C2.36%2C48.87&amp;layer=mapnik"></iframe>
-        </div>
+        <div class="map"><iframe id="map" title="Carte Saiyan Food" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       </div>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">© <span id="year"></span> Saiyan Food · Fait maison, avec beaucoup de sauce</div>
+  <div class="wrap">© <span id="year"></span> Saiyan Food · <span id="footAddr"></span><br><small id="footDemo">Maquette non officielle, proposée au restaurant.</small></div>
 </footer>
 
 <div class="mobile-cart"><button class="btn btn-main" onclick="openCart()">🛒 Voir le panier · <span id="mTotal">0,00 €</span></button></div>
 
-<!-- CART -->
-<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<!-- PANIER -->
 <aside class="drawer" id="drawer" aria-label="Panier">
-  <div class="drawer-head"><h3>Ton panier</h3><button class="close" onclick="closeCart()" aria-label="Fermer">×</button></div>
-  <div class="lines" id="lines"></div>
-  <form class="checkout" id="checkout">
-    <div class="total"><span>Total</span><span id="total">0,00 €</span></div>
-    <input name="name" placeholder="Ton prénom" required>
-    <input name="phone" type="tel" placeholder="Ton téléphone" required>
-    <div class="two">
-      <select name="mode"><option>À emporter</option><option>Sur place</option></select>
-      <input name="time" type="time" required>
-    </div>
-    <textarea name="note" rows="2" placeholder="Remarque (sans oignon, sauce à part…)"></textarea>
-    <button class="btn btn-main" type="submit" style="justify-content:center">Envoyer ma commande</button>
-  </form>
+  <div class="drawer-head"><h3>Ton panier</h3><button class="close" onclick="closeAll()" aria-label="Fermer">×</button></div>
+  <div class="drawer-body">
+    <div class="lines" id="lines"></div>
+    <form class="checkout" id="checkout">
+      <div class="seg">
+        <input type="radio" name="mode" id="m1" value="À emporter" checked><label for="m1">🥡 À emporter</label>
+        <input type="radio" name="mode" id="m2" value="Livraison"><label for="m2">🛵 Livraison</label>
+      </div>
+      <input name="name" placeholder="Ton prénom" required autocomplete="given-name">
+      <input name="phone" type="tel" placeholder="Ton téléphone" required autocomplete="tel">
+      <input name="address" id="addrField" class="hidden" placeholder="Adresse de livraison" autocomplete="street-address">
+      <div class="two">
+        <select name="when" id="when"><option>Dès que possible</option><option>Choisir une heure</option></select>
+        <input name="time" id="timeField" type="time" class="hidden">
+      </div>
+      <select name="pay">
+        <option>Paiement sur place / à la livraison</option>
+        <option>Carte bancaire en ligne</option>
+      </select>
+      <textarea name="note" rows="2" placeholder="Remarque (code d'entrée, allergie…)"></textarea>
+      <div class="sum">
+        <div><span>Sous-total</span><span id="subtotal">0,00 €</span></div>
+        <div id="feeRow" class="hidden"><span>Livraison</span><span id="fee">0,00 €</span></div>
+      </div>
+      <div class="total"><span>Total</span><span id="total">0,00 €</span></div>
+      <button class="btn btn-main" type="submit">Valider ma commande</button>
+    </form>
+  </div>
 </aside>
+
+<!-- PERSONNALISATION -->
+<div class="modal" id="optModal" role="dialog" aria-modal="true"></div>
+
+<!-- CONFIRMATION DÉMO -->
+<div class="modal" id="doneModal" role="dialog" aria-modal="true"></div>
 
 <div class="toast" id="toast"></div>
 
+<script src="donnees.js"></script>
 <script>
-/* ====== À PERSONNALISER ====== */
-const WHATSAPP = "33600000000"; // numéro qui reçoit les commandes (format international, sans +)
-
-const HOURS = [ // 0 = dimanche
-  {d:"Lundi",    o:"11:30", c:"23:00"},
-  {d:"Mardi",    o:"11:30", c:"23:00"},
-  {d:"Mercredi", o:"11:30", c:"23:00"},
-  {d:"Jeudi",    o:"11:30", c:"23:00"},
-  {d:"Vendredi", o:"11:30", c:"00:30"},
-  {d:"Samedi",   o:"11:30", c:"00:30"},
-  {d:"Dimanche", o:"18:00", c:"23:00"},
-];
-
-const MENU = {
-  "Burgers": [
-    {id:"b1", e:"🍔", n:"Le Classique", d:"Steak 150g, cheddar, oignons caramélisés, sauce maison.", p:8.90, b:"Best-seller", t:"hot"},
-    {id:"b2", e:"🍔", n:"Le Double Cheese", d:"Double steak, double cheddar, bacon de bœuf, sauce barbecue.", p:11.50, b:"XXL"},
-    {id:"b3", e:"🍗", n:"Le Crispy", d:"Poulet pané croustillant, salade, tomate, mayo épicée.", p:8.50},
-    {id:"b4", e:"🌱", n:"Le Veggie", d:"Galette végétale, avocat, roquette, sauce yaourt-herbes.", p:8.90, b:"Végé", t:"veg"},
-  ],
-  "Tacos": [
-    {id:"t1", e:"🌯", n:"Tacos M", d:"1 viande au choix, frites, sauce fromagère.", p:7.50},
-    {id:"t2", e:"🌯", n:"Tacos L", d:"2 viandes au choix, frites, sauce fromagère.", p:9.50, b:"Populaire"},
-    {id:"t3", e:"🌯", n:"Tacos XL", d:"3 viandes, frites, sauce fromagère gratinée.", p:11.90, b:"Gros appétit", t:"hot"},
-  ],
-  "Wraps & Box": [
-    {id:"w1", e:"🥙", n:"Wrap Tenders", d:"Tenders, cheddar, salade, sauce algérienne.", p:7.90},
-    {id:"w2", e:"🥡", n:"Box Tenders x6", d:"6 tenders croustillants + 1 sauce au choix.", p:7.50},
-    {id:"w3", e:"🍗", n:"Box Wings x8", d:"8 wings marinées, sauce piquante.", p:8.50, b:"Épicé", t:"hot"},
-  ],
-  "Accompagnements": [
-    {id:"a1", e:"🍟", n:"Frites maison", d:"Coupées sur place, double cuisson.", p:3.00},
-    {id:"a2", e:"🧀", n:"Frites cheddar", d:"Frites maison nappées de cheddar fondu.", p:4.50},
-    {id:"a3", e:"🧅", n:"Onion rings x6", d:"Rondelles d'oignon panées.", p:3.90},
-  ],
-  "Boissons": [
-    {id:"d1", e:"🥤", n:"Soda 33cl", d:"Au choix selon disponibilité.", p:2.00},
-    {id:"d2", e:"🧃", n:"Jus de fruits", d:"Orange, pomme ou tropical.", p:2.50},
-    {id:"d3", e:"💧", n:"Eau 50cl", d:"Plate ou gazeuse.", p:1.50},
-  ],
-  "Desserts": [
-    {id:"s1", e:"🍩", n:"Donut", d:"Chocolat ou fraise.", p:2.50},
-    {id:"s2", e:"🍨", n:"Milkshake", d:"Vanille, chocolat ou Oreo.", p:4.50, b:"Nouveau"},
-    {id:"s3", e:"🍪", n:"Cookie géant", d:"Pépites de chocolat, cœur fondant.", p:2.90},
-  ],
-};
-
-const COMBOS = [
-  {id:"c1", lvl:"PETITE FAIM", n:"Menu Classique", items:["1 burger ou tacos M","Frites maison","Boisson 33cl"], p:10.90},
-  {id:"c2", lvl:"BONNE FAIM", n:"Menu Maxi", items:["1 burger ou tacos au choix","Frites cheddar","Boisson 33cl","Dessert au choix"], p:14.90, best:true},
-  {id:"c3", lvl:"GROSSE FAIM", n:"Menu Gourmand", items:["Double Cheese ou Tacos XL","Frites cheddar + onion rings","Milkshake"], p:18.90},
-];
-/* ============================= */
-
+const S = window.SITE;
+const $ = id => document.getElementById(id);
 const fmt = n => n.toFixed(2).replace(".", ",") + " €";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
 const ALL = {};
-Object.values(MENU).flat().forEach(i => ALL[i.id] = i);
-COMBOS.forEach(c => ALL[c.id] = {id:c.id, e:"🍱", n:c.n, p:c.p});
+Object.values(S.menu).flat().forEach(i => ALL[i.id] = i);
+S.formules.forEach(f => ALL[f.id] = {id:f.id, e:"⚡", nom:f.nom, prix:f.prix});
 
-let cart = JSON.parse(localStorage.getItem("saiyan-cart") || "{}");
-Object.keys(cart).forEach(k => { if (!ALL[k]) delete cart[k]; });
-
-// Menu tabs
-const cats = Object.keys(MENU);
+/* ---------- MENU ---------- */
+const cats = Object.keys(S.menu);
 let current = cats[0];
 function renderTabs(){
-  document.getElementById("tabs").innerHTML = cats.map(c =>
-    `<button class="tab ${c===current?"active":""}" onclick="current='${c}';renderTabs();renderGrid()">${c}</button>`).join("");
+  $("tabs").innerHTML = cats.map((c,i) =>
+    `<button class="tab ${c===current?"active":""}" data-i="${i}">${esc(c)}</button>`).join("");
 }
+$("tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  current = cats[b.dataset.i]; renderTabs(); renderGrid();
+});
 function renderGrid(){
-  document.getElementById("grid").innerHTML = MENU[current].map(i => `
+  $("grid").innerHTML = S.menu[current].map(i => `
     <article class="item">
       <div class="emoji">${i.e}</div>
-      ${i.b ? `<span class="badge ${i.t||""}">${i.b}</span>` : ""}
-      <h3>${i.n}</h3>
-      <p>${i.d}</p>
-      <div class="row"><span class="price">${fmt(i.p)}</span><button class="add" onclick="add('${i.id}')" aria-label="Ajouter ${i.n}">+</button></div>
+      ${i.badge ? `<span class="badge ${i.type||""}">${esc(i.badge)}</span>` : ""}
+      <h3>${esc(i.nom)}</h3>
+      <p>${esc(i.desc)}</p>
+      <div class="row"><span class="price">${fmt(i.prix)}</span>
+        <button class="add" onclick="pick('${i.id}')" aria-label="Ajouter ${esc(i.nom)}">${i.opt ? "Choisir" : "+ Ajouter"}</button></div>
     </article>`).join("");
 }
 function renderCombos(){
-  document.getElementById("combos").innerHTML = COMBOS.map(c => `
-    <div class="combo ${c.best?"best":""}">
-      <div class="lvl">${c.lvl}${c.best?" · ⭐ LE + CHOISI":""}</div>
-      <h3>${c.n}</h3>
-      <ul>${c.items.map(x=>`<li>${x}</li>`).join("")}</ul>
-      <span class="price">${fmt(c.p)}</span>
-      <button class="btn btn-main" onclick="add('${c.id}')">Ajouter au panier</button>
+  $("combos").innerHTML = S.formules.map(f => `
+    <div class="combo ${f.top?"top":""}">
+      <div class="lvl">${esc(f.niveau)}${f.top?" · ⭐ LE + CHOISI":""}</div>
+      <h3>${esc(f.nom)}</h3>
+      <ul>${f.contenu.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      <span class="price">${fmt(f.prix)}</span>
+      <button class="btn btn-main" onclick="addLine('${f.id}',[],0)">Ajouter au panier</button>
     </div>`).join("");
 }
 
-// Cart
-function save(){ localStorage.setItem("saiyan-cart", JSON.stringify(cart)); renderCart(); }
-function add(id){
-  cart[id] = (cart[id]||0) + 1; save();
-  toast(`${ALL[id].n} ajouté ✔`);
-  const c = document.getElementById("count"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
+/* ---------- PERSONNALISATION ---------- */
+let picking = null;
+function pick(id){
+  const it = ALL[id];
+  if (!it.opt) return addLine(id, [], 0);
+  picking = id;
+  const groups = S.options[it.opt] || [];
+  $("optModal").innerHTML = `
+    <div class="modal-head"><span class="e">${it.e}</span><div><h3>${esc(it.nom)}</h3><small>${esc(it.desc)}</small></div></div>
+    <form id="optForm">
+      ${groups.map((g,gi) => `<div class="opt"><h4>${esc(g.nom)}</h4>${
+        g.type === "choix"
+        ? g.choix.map((c,ci) => `<label><input type="radio" name="g${gi}" value="${ci}" ${ci===0?"checked":""}><span>${esc(c)}</span></label>`).join("")
+        : g.choix.map((c,ci) => `<label><input type="checkbox" name="g${gi}" value="${ci}"><span>${esc(c[0])}</span><span class="px">${c[1]?"+"+fmt(c[1]):""}</span></label>`).join("")
+      }</div>`).join("")}
+      <div class="modal-foot"><button class="btn btn-main" type="submit">Ajouter · <span id="optPrice">${fmt(it.prix)}</span></button></div>
+    </form>`;
+  const form = $("optForm");
+  const read = () => {
+    const chosen = []; let extra = 0;
+    groups.forEach((g,gi) => {
+      form.querySelectorAll(`[name=g${gi}]:checked`).forEach(inp => {
+        const c = g.choix[inp.value];
+        if (g.type === "choix") chosen.push(c);
+        else { chosen.push(c[0]); extra += c[1]; }
+      });
+    });
+    return {chosen, extra};
+  };
+  form.addEventListener("change", () => $("optPrice").textContent = fmt(it.prix + read().extra));
+  form.addEventListener("submit", e => { e.preventDefault(); const r = read(); addLine(picking, r.chosen, r.extra); closeModal("optModal"); });
+  openModal("optModal");
 }
-function change(id, d){ cart[id] += d; if (cart[id] <= 0) delete cart[id]; save(); }
+
+/* ---------- PANIER ---------- */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("saiyan-cart-v2") || "[]").filter(l => ALL[l.id]); } catch { cart = []; }
+const save = () => { localStorage.setItem("saiyan-cart-v2", JSON.stringify(cart)); renderCart(); };
+
+function addLine(id, opts, extra){
+  const key = id + "|" + opts.join(",");
+  const line = cart.find(l => l.key === key);
+  if (line) line.q++; else cart.push({key, id, opts, extra, q:1});
+  save(); toast(`${ALL[id].nom} ajouté ✔`);
+  const c = $("count"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
+}
+function change(i, d){ cart[i].q += d; if (cart[i].q <= 0) cart.splice(i,1); save(); }
+const unit = l => ALL[l.id].prix + l.extra;
+const isDelivery = () => $("checkout").mode.value === "Livraison";
 function totals(){
-  let n = 0, t = 0;
-  for (const [id,q] of Object.entries(cart)) { n += q; t += ALL[id].p * q; }
-  return {n, t};
+  const n = cart.reduce((a,l) => a + l.q, 0);
+  const sub = cart.reduce((a,l) => a + unit(l)*l.q, 0);
+  const fee = isDelivery() && n ? S.livraison.frais : 0;
+  return {n, sub, fee, t: sub + fee};
 }
 function renderCart(){
-  const {n, t} = totals();
-  document.getElementById("count").textContent = n;
-  document.getElementById("total").textContent = fmt(t);
-  document.getElementById("mTotal").textContent = fmt(t);
+  const {n, sub, fee, t} = totals();
+  $("count").textContent = n;
+  $("subtotal").textContent = fmt(sub);
+  $("fee").textContent = fee ? fmt(fee) : "à définir";
+  $("feeRow").classList.toggle("hidden", !isDelivery());
+  $("total").textContent = fmt(t);
+  $("mTotal").textContent = fmt(t);
   document.querySelector(".mobile-cart").classList.toggle("has-items", n > 0);
-  const lines = Object.entries(cart);
-  document.getElementById("lines").innerHTML = lines.length ? lines.map(([id,q]) => {
-    const i = ALL[id];
-    return `<div class="line"><span class="e">${i.e}</span><span class="n">${i.n}<small>${fmt(i.p)}</small></span>
-      <span class="qty"><button onclick="change('${id}',-1)">−</button>${q}<button onclick="change('${id}',1)">+</button></span></div>`;
-  }).join("") : `<p class="empty">Ton panier est vide.<br>Jette un œil au menu 🍔</p>`;
+  $("lines").innerHTML = cart.length ? cart.map((l,i) => {
+    const it = ALL[l.id];
+    return `<div class="line"><span class="e">${it.e}</span>
+      <span class="n">${esc(it.nom)}<small>${l.opts.length ? esc(l.opts.join(" · "))+"<br>" : ""}${fmt(unit(l))}</small></span>
+      <span class="qty"><button onclick="change(${i},-1)" aria-label="Retirer">−</button>${l.q}<button onclick="change(${i},1)" aria-label="Ajouter">+</button></span></div>`;
+  }).join("") : `<p class="empty">Ton panier est vide.<br>Va recharger ton énergie dans la carte 🍔🍣</p>`;
 }
-function openCart(){ document.getElementById("drawer").classList.add("open"); document.getElementById("overlay").classList.add("show"); }
-function closeCart(){ document.getElementById("drawer").classList.remove("open"); document.getElementById("overlay").classList.remove("show"); }
 
-document.getElementById("checkout").addEventListener("submit", e => {
+const form = $("checkout");
+form.addEventListener("change", e => {
+  if (e.target.name === "mode") {
+    $("addrField").classList.toggle("hidden", !isDelivery());
+    $("addrField").required = isDelivery();
+    renderCart();
+  }
+  if (e.target.name === "when") {
+    const custom = $("when").value === "Choisir une heure";
+    $("timeField").classList.toggle("hidden", !custom);
+    $("timeField").required = custom;
+  }
+});
+function resetCheckout(){
+  form.reset();
+  $("addrField").classList.add("hidden"); $("addrField").required = false;
+  $("timeField").classList.add("hidden"); $("timeField").required = false;
+}
+form.addEventListener("submit", e => {
   e.preventDefault();
-  const {t} = totals();
-  if (!t) { toast("Ajoute d'abord quelque chose 😉"); return; }
-  const f = new FormData(e.target);
-  const items = Object.entries(cart).map(([id,q]) => `• ${q} x ${ALL[id].n} (${fmt(ALL[id].p*q)})`).join("\n");
-  const msg = `🍔 NOUVELLE COMMANDE SAIYAN FOOD\n\n${items}\n\nTotal : ${fmt(t)}\n\nNom : ${f.get("name")}\nTél : ${f.get("phone")}\nMode : ${f.get("mode")}\nHeure : ${f.get("time")}` + (f.get("note") ? `\nRemarque : ${f.get("note")}` : "");
-  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
-  cart = {}; save(); closeCart(); e.target.reset();
-  toast("Commande envoyée ! 🔥");
+  const {n, sub, t} = totals();
+  if (!n) return toast("Ajoute d'abord quelque chose 😉");
+  if (isDelivery() && sub < S.livraison.minimum) return toast(`Minimum ${fmt(S.livraison.minimum)} en livraison`);
+  const f = new FormData(form);
+  const recap = cart.map(l => `${l.q} × ${ALL[l.id].nom}${l.opts.length ? " ("+l.opts.join(", ")+")" : ""} : ${fmt(unit(l)*l.q)}`).join("\n")
+    + `\n\nTotal : ${fmt(t)}\n${f.get("mode")}${isDelivery() ? " · " + f.get("address") : ""}\n`
+    + `${f.get("when") === "Choisir une heure" ? "Pour " + f.get("time") : "Dès que possible"}\n${f.get("pay")}`;
+  if (S.demo) {
+    $("doneModal").innerHTML = `<div class="demo-done"><div class="big">🚧</div><h3>Mode démo</h3>
+      <p>Cette maquette n'envoie pas de commande. Sur le vrai site, le restaurant recevrait ceci :</p>
+      <pre>${esc(recap)}</pre><button class="btn btn-main" onclick="closeAll()">OK, compris</button></div>`;
+    closeCart(); openModal("doneModal");
+    cart = []; resetCheckout(); save();
+  } else {
+    toast("Envoi des commandes pas encore configuré");
+  }
 });
 
-let tt;
-function toast(m){ const el = document.getElementById("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(()=>el.classList.remove("show"), 1800); }
+/* ---------- OUVERTURES ---------- */
+function openCart(){ $("drawer").classList.add("open"); $("overlay").classList.add("show"); }
+function closeCart(){ $("drawer").classList.remove("open"); }
+function openModal(id){ $(id).classList.add("open"); $("overlay").classList.add("show"); }
+function closeModal(id){ $(id).classList.remove("open"); if (!$("drawer").classList.contains("open")) $("overlay").classList.remove("show"); }
+function closeAll(){ closeCart(); ["optModal","doneModal"].forEach(id => $(id).classList.remove("open")); $("overlay").classList.remove("show"); }
+document.addEventListener("keydown", e => e.key === "Escape" && closeAll());
 
-// Hours
+let tt;
+function toast(m){ const el = $("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(()=>el.classList.remove("show"), 1800); }
+
+/* ---------- HORAIRES & INFOS ---------- */
 function renderHours(){
-  const now = new Date();
+  const H = S.horaires, now = new Date();
   const idx = (now.getDay() + 6) % 7; // lundi = 0
-  document.getElementById("hours").innerHTML = HOURS.map((h,i) =>
-    `<tr class="${i===idx?"today":""}"><td>${h.d}</td><td>${h.o} – ${h.c}</td></tr>`).join("");
+  const h = t => t.replace(":", "h");
+  $("hours").innerHTML = H.map((d,i) =>
+    `<tr class="${i===idx?"today":""}"><td>${esc(d.jour)}</td><td>${h(d.ouverture)} – ${h(d.fermeture)}</td></tr>`).join("");
   const mins = s => { const [a,b] = s.split(":").map(Number); return a*60+b; };
   const cur = now.getHours()*60 + now.getMinutes();
-  const isOpen = (h, t) => { const o = mins(h.o), c = mins(h.c); return c > o ? (t >= o && t < c) : (t >= o); };
-  const prev = HOURS[(idx+6)%7];
-  const afterMidnight = mins(prev.c) < mins(prev.o) && cur < mins(prev.c);
-  const open = isOpen(HOURS[idx], cur) || afterMidnight;
-  document.getElementById("dot").classList.toggle("closed", !open);
-  document.getElementById("openTxt").textContent = open ? "Ouvert maintenant" : "Fermé pour le moment";
+  const today = H[idx], prev = H[(idx+6)%7];
+  const overnight = d => mins(d.fermeture) <= mins(d.ouverture);
+  const lateFromYesterday = overnight(prev) && cur < mins(prev.fermeture);
+  const openToday = overnight(today) ? cur >= mins(today.ouverture) : (cur >= mins(today.ouverture) && cur < mins(today.fermeture));
+  const open = lateFromYesterday || openToday;
+  $("dot").classList.toggle("closed", !open);
+  $("openTxt").textContent = open
+    ? `Ouvert jusqu'à ${h(lateFromYesterday ? prev.fermeture : today.fermeture)}`
+    : `Fermé · ouvre à ${h(today.ouverture)}`;
+}
+function renderInfos(){
+  const I = S.infos, full = `${I.adresse}, ${I.ville}`, q = encodeURIComponent("Saiyan Food " + full);
+  $("addr1").textContent = I.adresse; $("addr2").textContent = I.ville; $("footAddr").textContent = full;
+  $("map").src = `https://maps.google.com/maps?q=${q}&z=16&output=embed`;
+  $("directions").href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+  $("googleReviews").href = I.avisGoogle;
+  if (I.instagram) $("insta").href = I.instagram; else $("insta").classList.add("hidden");
+  if (I.telephone) { $("phone").textContent = I.telephone; $("phone").href = "tel:" + I.telephone.replace(/\s/g,""); $("phoneLine").classList.remove("hidden"); }
+  if (!S.demo) ["demoBar","footDemo","menuNote"].forEach(id => $(id).classList.add("hidden"));
 }
 
-document.getElementById("year").textContent = new Date().getFullYear();
-renderTabs(); renderGrid(); renderCombos(); renderCart(); renderHours();
+$("year").textContent = new Date().getFullYear();
+renderTabs(); renderGrid(); renderCombos(); renderCart(); renderHours(); renderInfos();
 </script>
 </body>
 </html>
